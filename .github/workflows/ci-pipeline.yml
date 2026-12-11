@@ -27,9 +27,8 @@ jobs:
           pip install -r requirements.txt
           pip install robotframework-pabot
 
-      - name: Run Robot Framework tests in parallel (headless Chrome)
-        -parallel:
-            -name: Invalid Login Test
+      - parallel:
+          -name: Invalid Login Test
              run: robot --outputdir results-invalid-login --variable HEADLESS:True tests/invalid_login.robot
             -name: Register and buy one product
              run: robot --outputdir results-singleproduct --variable HEADLESS:True tests/Test1_singleproduct.robot
