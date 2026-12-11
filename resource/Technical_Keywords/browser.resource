@@ -8,7 +8,7 @@ Resource          ..//locators.resource
 *** Keywords ***
 Open Application
     [Documentation]    Opens the application in a browser and maximizes the window.
-        Open Browser    ${LOGIN_URL}    ${BROWSER}
+        Open Browser    ${LOGIN_URL}    ${BROWSER}    options=add_argument("--headless=new");add_argument("--window-size=1920,1080");add_argument("--no-sandbox");add_argument("--disable-dev-shm-usage")
         Maximize Browser Window
     
     Set Selenium Timeout    ${TIMEOUT}
