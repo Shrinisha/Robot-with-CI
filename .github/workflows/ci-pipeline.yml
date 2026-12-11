@@ -28,8 +28,7 @@ jobs:
           pip install robotframework-pabot
 
       - name: Run Robot Framework tests in parallel (headless Chrome)
-        steps:
-          -parallel:
+        -parallel:
             -name: Invalid Login Test
              run: robot --outputdir results-invalid-login --variable HEADLESS:True tests/invalid_login.robot
             -name: Register and buy one product
