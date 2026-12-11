@@ -23,10 +23,12 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install robotframework-pabot
 
-      - name: Run Robot Framework tests (headless Chrome)
-        run: robot --outputdir results --variable HEADLESS:True tests
+      - name: Run Robot Framework tests in parallel (headless Chrome)
+        run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests
 
       - name: Keep logs, reports and screenshots
         if: always()           # also when tests fail, so the failure can be analysed
