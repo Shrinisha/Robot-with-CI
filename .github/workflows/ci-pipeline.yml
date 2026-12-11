@@ -34,3 +34,10 @@ jobs:
         with:
           name: robot-results
           path: results
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulated Deployment Step
+        run: echo "All Python versions passed! Deploying now..."
