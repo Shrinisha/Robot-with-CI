@@ -1,0 +1,3 @@
+data_id,username,password,expected_error
+NEG_UNKNOWN_USER,ghost_user,AnyPass123!,Incorrect user name or password.
+NEG_WRONG_PASSWORD,Vishnu,WrongPass123!,Incorrect user name or password.

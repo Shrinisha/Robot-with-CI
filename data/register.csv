@@ -1,0 +1,3 @@
+data_id,username,email,password,firstname,lastname,phone_number,country,city,address,state,postal_code
+U_DEFAULT,Usha1041,ush@hotmail.com,Shruti1!,Usha,Srinivasan,11111111,Albania,Madurai,Chinnakadai,Tamilnadu,123456
+U_SECOND,Kuppu,vis@gmail.com,Kuppu1,Kuppu1,Thoppe,123456789,India,Chennai,Paranur,Tamil Nadu,123421

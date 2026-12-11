@@ -1,0 +1,36 @@
+name: Robot Framework tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # start manually from the Actions tab
+  schedule:
+    - cron: "0 5 * * *"     # every night at 05:00 UTC (the demo shop is public, so nightly is enough)
+
+jobs:
+  robot-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Robot Framework tests (headless Chrome)
+        run: robot --outputdir results --variable HEADLESS:True tests
+
+      - name: Keep logs, reports and screenshots
+        if: always()           # also when tests fail, so the failure can be analysed
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-results
+          path: results
