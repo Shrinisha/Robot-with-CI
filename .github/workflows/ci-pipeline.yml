@@ -28,7 +28,14 @@ jobs:
           pip install robotframework-pabot
 
       - name: Run Robot Framework tests in parallel (headless Chrome)
-        run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests
+        steps:
+          -parallel:
+            -name: Invalid Login Test
+             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/invalid_login.robot
+            -name: Register and buy one product
+             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/Test1_singleproduct.robot
+            -name: Login and buy multiple products
+             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/Test2_MultipleProduct.robot
 
       - name: Keep logs, reports and screenshots
         if: always()           # also when tests fail, so the failure can be analysed
