@@ -107,7 +107,7 @@ Customer Logs Out
 Login with Invalid Credentials
     [Documentation]    Attempts to log in with invalid credentials and verifies the error message.
     [Arguments]    ${data_id}
-    ${bad}=    Read Csv Row    Invalid_login.csv    ${data_id}
+    ${bad}=    Read Csv Row    Invalid_Login.csv    ${data_id}
     ${username}=    Set Variable    ${bad}[username]
     IF    $username == ''
         ${username}=    Set Variable    ${CUSTOMER_USERNAME}
