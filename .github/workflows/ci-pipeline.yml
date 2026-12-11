@@ -31,11 +31,11 @@ jobs:
         steps:
           -parallel:
             -name: Invalid Login Test
-             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/invalid_login.robot
+             run: robot --outputdir results --variable HEADLESS:True tests/invalid_login.robot
             -name: Register and buy one product
-             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/Test1_singleproduct.robot
+             run: robot --outputdir results --variable HEADLESS:True tests/Test1_singleproduct.robot
             -name: Login and buy multiple products
-             run: pabot --processes 4 --outputdir results --variable HEADLESS:True tests/Test2_MultipleProduct.robot
+             run: robot --outputdir results --variable HEADLESS:True tests/Test2_MultipleProduct.robot
 
       - name: Keep logs, reports and screenshots
         if: always()           # also when tests fail, so the failure can be analysed
