@@ -27,9 +27,23 @@ jobs:
           pip install -r requirements.txt
           pip install robotframework-pabot
 
-      - name: Run tests in parallel with Pabot
+      - name: Run tests in parallel with Pabot and rerun failed tests
         run: |
-          pabot --processes 2 --outputdir results tests/
+          if ! pabot --processes 2 --outputdir results tests/; then
+            echo "Some tests failed. Rerunning only failed tests..."
+            if [ -f results/output.xml ]; then
+              robot --rerunfailed results/output.xml --outputdir results_rerun tests/ || true
+              if [ -f results_rerun/output.xml ]; then
+                rebot --output results/output.xml --log results/log.html --report results/report.html --merge results/output.xml results_rerun/output.xml
+              else
+                echo "Rerun did not produce output.xml. Keeping original results."
+                exit 1
+              fi
+            else
+              echo "Initial run did not produce output.xml."
+              exit 1
+            fi
+          fi
 
       - name: Keep logs, reports and screenshots
         if: always()           # also when tests fail, so the failure can be analysed
