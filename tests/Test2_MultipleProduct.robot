@@ -13,7 +13,7 @@ ${PRODUCT_SET}    P_TRIPLE
 
 *** Test Cases ***
 Customer buys Multiple Products
-   # The Shopping Cart Is Empty
+    The Shopping Cart Is Empty
     Customer Selects And Adds Products To Cart    ${PRODUCT_SET}
     Shopping Cart Contains Exactly The Selected Products
     Cart Quantity Should Be Right    ${PRODUCT_SET}

@@ -114,3 +114,7 @@ Login with Invalid Credentials
     END
     Customer Logs In with existing username and password   ${username}    ${bad}[password]
     Verify Error Message    ${bad}[expected_error]
+
+The Shopping Cart Is Empty
+    [Documentation]    Opens the shopping cart and verifies that it is empty.
+    Cart Should Be Empty

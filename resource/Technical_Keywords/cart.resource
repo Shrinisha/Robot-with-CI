@@ -39,3 +39,15 @@ Cart Total Should Be right
 Press Checkout
     [Documentation]    Presses CHECKOUT on the cart page.
     Safe Click    ${LOC_CHECKOUT_BUTTON}
+
+Cart Should Be Empty
+    [Documentation]    Verifies that the shopping cart is empty.
+    Safe Click    ${LOC_CART_ICON}
+    Wait For Page Idle
+    FOR    ${index}    IN RANGE    20
+        ${has_items}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${LOC_CART_REMOVE_LINKS}    3s
+        IF    not ${has_items}    BREAK
+        JavaScript Click    ${LOC_CART_REMOVE_LINKS}
+    END
+    ${left}=    Count Visible Elements    ${LOC_CART_REMOVE_LINKS}
+    Should Be Equal As Integers    ${left}    0    The shopping cart could not be emptied (${left} items left).
