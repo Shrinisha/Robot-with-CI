@@ -27,13 +27,9 @@ jobs:
           pip install -r requirements.txt
           pip install robotframework-pabot
 
-      - parallel:
-          - name: Invalid Login Test
-            run: robot --outputdir results-invalid-login --variable HEADLESS:True tests/negativelogin.robot
-          - name: Register and buy one product
-            run: robot --outputdir results-singleproduct --variable HEADLESS:True tests/Test1_singleproduct.robot
-          - name: Login and buy multiple products
-            run: robot --outputdir results-multipleproduct --variable HEADLESS:True tests/Test2_MultipleProduct.robot
+     -  name: Run tests in parallel with Pabot
+        run: |
+          pabot --processes 2 --outputdir results tests/
 
       - name: Keep logs, reports and screenshots
         if: always()           # also when tests fail, so the failure can be analysed
